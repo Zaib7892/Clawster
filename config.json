@@ -1,0 +1,44 @@
+{
+  "project": {
+    "name": "animal_silos_project",
+    "description": "Crawl World Animal Foundation, generate embeddings, cluster URLs"
+  },
+  "paths": {
+    "data_dir": "data",
+    "crawl_data": "data/crawl_data.json",
+    "relevant_urls": "data/relevant_urls.json",
+    "non_relevant_urls": "data/non_relevant_urls.json",
+    "file_urls": "data/file_urls.json",
+    "faiss_index": "data/url_index.faiss",
+    "url_mapping": "data/url_mapping.json",
+    "logs_dir": "logs",
+    "notebooks_dir": "notebooks",
+    "models_dir": "models"
+  },
+  "embedding": {
+    "model_name": "BAAI/bge-base-en",
+    "batch_size": 32,
+    "device": "cuda",
+    "normalize_embeddings": true,
+    "prefix": "passage: "
+  },
+  "filtering": {
+    "file_extensions": [".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg", ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".zip"],
+    "non_relevant_patterns": ["params", "tag", "category", "page=", "?", "&"]
+  },
+  "crawler": {
+    "base_url": "https://worldanimalfoundation.org/",
+    "max_depth": 10,
+    "sleep_time": 0.5,
+    "retry_count": 3
+  },
+  "clustering": {
+    "method": "hdbscan",
+    "min_cluster_size": 2,
+    "min_samples": 1
+  },
+  "logging": {
+    "level": "INFO",
+    "log_to_file": true
+  }
+}
